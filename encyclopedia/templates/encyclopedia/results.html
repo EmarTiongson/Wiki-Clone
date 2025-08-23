@@ -1,0 +1,17 @@
+{% extends 'encyclopedia/layout.html' %}
+
+{% block title %}
+    {{title}}
+{% endblock %}
+
+{% block body %}
+    <h1>Search results for: {{title}}</h1>
+    <h3>Available:</h3>
+    {%if results_list %}
+    <ul>
+        {%for result in results_list %}
+        <li><a href="{%url 'entry' result%}">{{result}}</a></li>
+        {%endfor%}
+    </ul>
+    {%endif%}
+{% endblock %}

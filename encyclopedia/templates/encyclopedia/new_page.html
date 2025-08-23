@@ -1,0 +1,16 @@
+{% extends 'encyclopedia/layout.html' %}
+
+{% block title %}
+    {{title}}
+{% endblock %}
+
+{% block body %}
+    <h1>Create New Encyclopedia entry!</h1>
+    <!-- create a form for creating .md files-->
+    <form action="{% url 'add' %}" method="post">
+        {% csrf_token %}
+        {{form}}
+
+        <input type="submit" value="Submit Entry">
+    </form>
+{% endblock %}
